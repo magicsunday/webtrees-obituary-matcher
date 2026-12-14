@@ -14,6 +14,7 @@ namespace MagicSunday\ObituaryMatcher\Test\Webtrees;
 use MagicSunday\ObituaryMatcher\Support\FinderConnection;
 use MagicSunday\ObituaryMatcher\Webtrees\EnqueueServiceFactory;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
@@ -40,10 +41,9 @@ final class EnqueueServiceFactoryTest extends TestCase
      * @return void
      */
     #[Test]
+    #[DoesNotPerformAssertions]
     public function createWiresTheRestProducerGraph(): void
     {
-        $this->expectNotToPerformAssertions();
-
         $connection = FinderConnection::rest('http://finder:8080', null);
         $root       = sys_get_temp_dir() . '/obituary-rest-pending-test';
 
