@@ -13,6 +13,7 @@ namespace MagicSunday\ObituaryMatcher\Test\Matching;
 
 use MagicSunday\ObituaryMatcher\Matching\IngestServiceFactory;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
@@ -36,10 +37,9 @@ final class IngestServiceFactoryTest extends TestCase
      * @return void
      */
     #[Test]
+    #[DoesNotPerformAssertions]
     public function createWiresTheIngestGraph(): void
     {
-        $this->expectNotToPerformAssertions();
-
         IngestServiceFactory::create();
     }
 }
